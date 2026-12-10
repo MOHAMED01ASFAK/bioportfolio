@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #06090f;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.09) 0%, transparent 38%),
+      radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.09) 0%, transparent 40%),
+      radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+  }
+}
+
+/* Bento Card Hover Elevation & Border Sheen */
+.bento-card {
+  background: linear-gradient(180deg, rgba(17, 25, 39, 0.88) 0%, rgba(13, 19, 31, 0.96) 100%);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(16, 185, 129, 0.48);
+  box-shadow: 0 18px 42px -15px rgba(16, 185, 129, 0.16);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Voice Equalizer Bars Animation */
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  animation: voiceWave 0.75s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Print Styling for ATS Single-Page Resume */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resume-printable-area,
+  #resume-printable-area * {
+    visibility: visible;
+  }
+  #resume-printable-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 20px !important;
+    box-shadow: none !important;
+  }
+}
