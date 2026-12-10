@@ -4,12 +4,13 @@
 
 @layer base {
   body {
-    background-color: #0a0a0b;
-    color: #f4f4f5;
+    background-color: #121212;
+    color: #eaeaea;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 64px 64px;
+    background-image:
+      radial-gradient(circle at 20% 24%, rgba(253, 111, 0, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 82% 18%, rgba(230, 0, 38, 0.06) 0%, transparent 38%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, .font-display {
@@ -17,16 +18,17 @@
   }
 }
 
-/* Editorial Surface Card */
+/* Warm Charcoal Card */
 .editorial-card {
-  background: rgba(17, 17, 19, 0.85);
-  border: 1px solid #222226;
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #1b1b1b;
+  border: 1px solid #2a2a2a;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
 .editorial-card:hover {
-  border-color: #3f3f46;
-  background: rgba(22, 22, 26, 0.95);
+  border-color: rgba(253, 111, 0, 0.45);
+  background: #1f1f1f;
+  box-shadow: 0 18px 40px -18px rgba(253, 111, 0, 0.18);
 }
 
 /* Custom Scrollbar */
@@ -36,16 +38,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #121212;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #2e2e2e;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #fd6f00;
 }
 
 /* Voice Equalizer Bars Animation */

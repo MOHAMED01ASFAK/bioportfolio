@@ -444,18 +444,18 @@ export function AiAssistant({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-            className="flex flex-col w-[calc(100vw-2rem)] sm:w-96 h-[74vh] max-h-[580px] bg-[#111113]/95 backdrop-blur-xl border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden"
+            className="flex flex-col w-[calc(100vw-2rem)] sm:w-96 h-[74vh] max-h-[580px] bg-[#161616]/95 backdrop-blur-xl border border-[#2A2A2A] rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="px-4 py-3.5 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between gap-2">
+            <div className="px-4 py-3.5 border-b border-[#262626] bg-[#121212] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-950">
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FD6F00] to-[#E60026] flex items-center justify-center text-white">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-display text-sm font-bold text-white leading-none">Ashfag AI</h3>
-                    <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1B1B1B] text-[#FD6F00] border border-[#FD6F00]/30">
                       {isGeminiActive ? 'GEMINI LIVE' : 'VOICE BOT'}
                     </span>
                   </div>
@@ -637,11 +637,11 @@ export function AiAssistant({
                 >
                   {msg.sender === 'user' ? (
                     <div
-                      className="max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm bg-zinc-100 text-zinc-950 font-medium shadow-sm"
+                      className="max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm bg-gradient-to-r from-[#FD6F00] to-[#E46400] text-white font-medium shadow-sm"
                       dangerouslySetInnerHTML={{ __html: formatMessageHtml(msg.text) }}
                     />
                   ) : (
-                    <div className="max-w-[90%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm bg-zinc-900 text-zinc-200 border border-zinc-800 leading-relaxed">
+                    <div className="max-w-[90%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm bg-[#1B1B1B] text-[#EAEAEA] border border-[#2A2A2A] leading-relaxed">
                       <div dangerouslySetInnerHTML={{ __html: formatMessageHtml(msg.text) }} />
                       {msg.actions?.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -761,7 +761,7 @@ export function AiAssistant({
               <button
                 type="submit"
                 aria-label="Send message"
-                className="p-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 transition-colors"
+                className="p-2.5 rounded-xl bg-gradient-to-r from-[#FD6F00] to-[#E46400] hover:brightness-110 text-white transition-all"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -777,9 +777,9 @@ export function AiAssistant({
         whileTap={{ scale: 0.97 }}
         onClick={onToggle}
         aria-label="Open Ashfag AI Assistant"
-        className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs sm:text-sm shadow-2xl border border-zinc-300"
+        className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FD6F00] to-[#E46400] hover:brightness-110 text-white font-semibold text-xs sm:text-sm shadow-xl shadow-[#FD6F00]/25"
       >
-        <Sparkles className="w-4 h-4 text-amber-500" />
+        <Sparkles className="w-4 h-4" />
         <span>Ask Ashfag AI</span>
       </motion.button>
     </div>
