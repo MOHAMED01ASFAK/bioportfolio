@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Github } from 'lucide-react';
-import { ProjectWireframe } from './ProjectWireframes';
+import { ProjectShowcasePreview } from './ProjectShowcasePreview';
 
 export function ArchitectureModal({ project, onClose }) {
   return (
@@ -49,7 +49,7 @@ export function ArchitectureModal({ project, onClose }) {
                 <p className="text-sm text-amber-400 font-mono mt-1">{project.tagline}</p>
               </div>
 
-              <ProjectWireframe projectId={project.id} />
+              <ProjectShowcasePreview project={project} tall />
 
               <div className="space-y-2">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400">

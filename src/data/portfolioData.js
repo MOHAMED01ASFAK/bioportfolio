@@ -19,23 +19,59 @@ export const PROJECTS = [
     category: 'Full-Stack & POS',
     tagline: 'Real-time restaurant & cafe point-of-sale system',
     description:
-      'Built a full-stack restaurant POS featuring dynamic table management, live order syncing, role-based staff access control, and thermal-ready printable billing.',
+      'Built a full-stack restaurant POS featuring multi-floor table management, live takeaway & dine-in billing, 103+ item menu catalog with Veg/Non-Veg filters, expense tracking, and daily POS backup.',
     stack: ['React', 'Node.js', 'PostgreSQL', 'REST APIs'],
     githubUrl: 'https://github.com/restoraposbilling-glitch/feast-x-cafe-pos',
     liveUrl: null,
+    screenshots: [
+      { label: 'Tables', src: '/projects/restora-tables.jpg' },
+      { label: 'POS Billing', src: '/projects/restora-billing.jpg' },
+      { label: 'Products', src: '/projects/restora-products.jpg' },
+      { label: 'Expenses', src: '/projects/restora-expenses.jpg' },
+    ],
     architecture: {
       overview:
-        'Designed for high-throughput cafe counters where table occupancy, kitchen order tickets (KOT), and split thermal receipts must stay synchronized without page reloads.',
+        'Designed for high-throughput cafe counters where multi-floor table occupancy, takeaway KOTs, menu catalog management, and daily local backups stay synchronized without page reloads.',
       flow: [
-        'React POS Terminal dispatches table & item mutations via REST APIs',
-        'Node.js / Express middleware validates RBAC staff tokens (Cashier vs Admin)',
-        'PostgreSQL stores normalized order items, tax rules & itemized invoice logs',
-        'Thermal print stylesheet formats 80mm receipt output with zero layout drift',
+        'React POS Terminal dispatches table, takeaway & delivery orders via REST APIs',
+        'Node.js / Express middleware validates RBAC staff tokens (Admin / Owner vs Cashier)',
+        'PostgreSQL stores normalized order items, tax/packaging rules, products & expenses',
+        '1-click daily POS backup & restore safeguard keeps counter operations resilient',
       ],
       highlights: [
-        'Zero-latency table status board (Available, Occupied, Billing)',
-        'Role-based access control protecting void/discount actions',
-        'Normalized PostgreSQL schema preventing partial bill writes',
+        'Multi-floor table status board (Ground Floor AC Hall & 1st Floor Mezzanine)',
+        'Fast POS Billing with Veg/Non-Veg filters, held orders & Send to Kitchen',
+        '103+ item product catalog & daily expense tracking with net profit view',
+      ],
+    },
+  },
+  {
+    id: 'fabric-care',
+    title: 'Fabric Care — Laundry Operations',
+    category: 'Full-Stack & POS',
+    tagline: '5-stage laundry operations & billing platform',
+    description:
+      'Designed and built a complete laundry operations workspace with daily financial summary, 5-stage sequential order workflow (Intake → Wash → Iron → Ready → Done), dues collection, and staff management.',
+    stack: ['React', 'JavaScript (ES6+)', 'Tailwind CSS', 'Vercel'],
+    githubUrl: 'https://github.com/fabwebsoft-lang/fabric-care',
+    liveUrl: null,
+    screenshots: [
+      { label: 'Overview', src: '/projects/fabric-overview.jpg' },
+      { label: 'Active Process', src: '/projects/fabric-workflow.jpg' },
+    ],
+    architecture: {
+      overview:
+        'A production laundry operations dashboard engineered to track garment lifecycles across a 5-stage sequential pipeline while giving shop owners live visibility into sales, dues, and workload.',
+      flow: [
+        'Overview workspace aggregates Sales (Billed), Collected Today, Pending Dues & In-Shop Workload',
+        'Active Laundry Workflow tracks every order across Collect → Wash → Ironing → Delivery → Payment',
+        'Stage filter pills & instant order/customer search keep counter staff fast',
+        'Deployed on Vercel edge network for sub-second load times on shop desktops',
+      ],
+      highlights: [
+        '5-stage visual progress tracker on every active customer order card',
+        'Live financial KPIs for Cash/UPI collections and pending balance dues',
+        'Modular workspace with Staff Management, Products, Customers & Expenses',
       ],
     },
   },
@@ -62,32 +98,6 @@ export const PROJECTS = [
         'Lightweight PWA & Android wrapper optimized for low-bandwidth mobile networks',
         'Strict role separation between customer ordering and owner CRUD dashboards',
         'Automated delivery zone validation before checkout confirmation',
-      ],
-    },
-  },
-  {
-    id: 'fabric-care',
-    title: 'Fabric Care',
-    category: 'Full-Stack & POS',
-    tagline: 'Service workflow & order tracking web platform',
-    description:
-      'Designed and developed a responsive service management application with structured order tracking, clean UI state management, and fast client-side performance.',
-    stack: ['JavaScript (ES6+)', 'React', 'CSS3', 'Vercel'],
-    githubUrl: 'https://github.com/fabwebsoft-lang/fabric-care',
-    liveUrl: null,
-    architecture: {
-      overview:
-        'A streamlined service operations portal built to track garment/service lifecycles from intake to customer pickup with zero UI clutter.',
-      flow: [
-        'Modular React component tree manages intake, processing & ready states',
-        'Predictable client-side state transitions eliminate stale order views',
-        'Responsive CSS3 layout adapts seamlessly across counter tablets and phones',
-        'Deployed on Vercel edge network for sub-second initial load times',
-      ],
-      highlights: [
-        'Clean component architecture separating presentation from workflow state',
-        'Fast search & status filtering across active service tickets',
-        'Zero-config edge deployment pipeline on Vercel',
       ],
     },
   },
@@ -167,7 +177,7 @@ export const TIMELINE = [
     badge: 'Production Commerce & POS',
     accent: 'cyan',
     description:
-      'Designed, developed, and shipped real-world retail POS and local commerce software (Restora POS, Veggiesmart, Azeez Mart POS) handling live order state, thermal receipt printing, and role-based inventory control.',
+      'Designed, developed, and shipped real-world retail POS and local commerce software (Restora POS, Fabric Care, Veggiesmart, Azeez Mart POS) handling live order state, thermal receipt printing, and role-based inventory control.',
   },
   {
     title: 'B.E. / B.Tech in Computer Science Engineering',

@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { PROFILE, PROJECTS, SKILL_LAYERS, TIMELINE } from './data/portfolioData';
+import { ProjectShowcasePreview } from './components/ProjectShowcasePreview';
 import { ArchitectureModal } from './components/ArchitectureModal';
 import { ResumeModal } from './components/ResumeModal';
 import { CommandPalette } from './components/CommandPalette';
@@ -316,29 +317,37 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Right Hero Column: Circular Spotlight + User Portrait */}
+          {/* Right Hero Column: Compact Circular Spotlight + Studio-Tinted Portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end relative"
           >
-            {/* Subtle Warm Glow Behind Circle */}
+            {/* Subtle Warm Orange Glow Behind Circle */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#FD6F00]/10 blur-3xl" />
+              <div className="w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-[#FD6F00]/12 blur-3xl" />
             </div>
 
-            {/* Circular Backdrop & Portrait */}
-            <div className="relative w-72 h-72 sm:w-[400px] sm:h-[400px] rounded-full bg-[#1B1B1B] border border-white/10 overflow-hidden shadow-2xl flex items-end justify-center group">
+            {/* Compact Circular Backdrop & Upper-Body Portrait */}
+            <div className="relative w-60 h-60 sm:w-[300px] sm:h-[300px] rounded-full bg-[#1B1B1B] ring-1 ring-[#FD6F00]/25 overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] flex items-center justify-center group">
               <img
                 src="/ashfag.jpg"
                 alt="Mohamed Ashfag A"
-                className="w-full h-full object-cover object-[50%_12%] grayscale-[18%] contrast-110 group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500"
+                className="w-full h-full object-cover object-top scale-[1.7] origin-[50%_11%] grayscale-[45%] contrast-115 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.75] transition-all duration-500"
               />
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121212]/90 via-[#121212]/35 to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#121212]/85 backdrop-blur-md border border-[#FD6F00]/35 flex items-center gap-2 whitespace-nowrap">
-                <span className="w-2 h-2 rounded-full bg-[#FD6F00] animate-pulse" />
-                <span className="text-[11px] font-mono text-[#EAEAEA]">Open to Work</span>
+              {/* Radial Dark Vignette + Bottom Blend into #121212 */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 42%, transparent 48%, rgba(18, 18, 18, 0.72) 100%)',
+                }}
+              />
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#121212] via-[#121212]/50 to-transparent pointer-events-none" />
+              <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#121212]/90 backdrop-blur-md border border-[#FD6F00]/35 flex items-center gap-1.5 whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FD6F00] animate-pulse" />
+                <span className="text-[10px] font-mono text-[#EAEAEA]">Open to Work</span>
               </div>
             </div>
           </motion.div>
@@ -408,6 +417,10 @@ export default function App() {
                         <span>Architecture</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
+                    </div>
+
+                    <div className="mb-5">
+                      <ProjectShowcasePreview project={project} />
                     </div>
 
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#FD6F00] transition-colors">
