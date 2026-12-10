@@ -444,19 +444,19 @@ export function AiAssistant({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-            className="flex flex-col w-[calc(100vw-2rem)] sm:w-96 h-[74vh] max-h-[580px] bg-[#0B111E]/95 backdrop-blur-xl border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden"
+            className="flex flex-col w-[calc(100vw-2rem)] sm:w-96 h-[74vh] max-h-[580px] bg-[#111113]/95 backdrop-blur-xl border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="px-4 py-3.5 border-b border-slate-800 bg-slate-950/90 flex items-center justify-between gap-2">
+            <div className="px-4 py-3.5 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center text-slate-950 shadow-md shadow-emerald-500/20">
+                <div className="w-8 h-8 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-950">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-sm font-bold text-white leading-none">Ashfag AI</h3>
-                    <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-                      {isGeminiActive ? 'GEMINI LIVE' : 'SMART BOT'}
+                    <h3 className="font-display text-sm font-bold text-white leading-none">Ashfag AI</h3>
+                    <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800">
+                      {isGeminiActive ? 'GEMINI LIVE' : 'VOICE BOT'}
                     </span>
                   </div>
                   <div className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
@@ -637,11 +637,11 @@ export function AiAssistant({
                 >
                   {msg.sender === 'user' ? (
                     <div
-                      className="max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-medium shadow-sm"
+                      className="max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm bg-zinc-100 text-zinc-950 font-medium shadow-sm"
                       dangerouslySetInnerHTML={{ __html: formatMessageHtml(msg.text) }}
                     />
                   ) : (
-                    <div className="max-w-[90%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm bg-slate-900/95 text-slate-200 border border-slate-800 leading-relaxed">
+                    <div className="max-w-[90%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm bg-zinc-900 text-zinc-200 border border-zinc-800 leading-relaxed">
                       <div dangerouslySetInnerHTML={{ __html: formatMessageHtml(msg.text) }} />
                       {msg.actions?.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -761,7 +761,7 @@ export function AiAssistant({
               <button
                 type="submit"
                 aria-label="Send message"
-                className="p-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 transition-all shadow-md shadow-emerald-500/15"
+                className="p-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 transition-colors"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -773,13 +773,13 @@ export function AiAssistant({
       {/* Floating Launcher Button */}
       <motion.button
         type="button"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.96 }}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
         onClick={onToggle}
         aria-label="Open Ashfag AI Assistant"
-        className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-bold text-xs sm:text-sm shadow-xl shadow-emerald-500/25"
+        className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs sm:text-sm shadow-2xl border border-zinc-300"
       >
-        <Sparkles className="w-5 h-5" />
+        <Sparkles className="w-4 h-4 text-amber-500" />
         <span>Ask Ashfag AI</span>
       </motion.button>
     </div>

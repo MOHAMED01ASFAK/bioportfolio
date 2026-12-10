@@ -18,24 +18,24 @@ export function ArchitectureModal({ project, onClose }) {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-            className="w-full max-w-2xl bg-[#0D131F] border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            className="w-full max-w-2xl bg-[#111113] border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+            <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                <span className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-                  {project.category} • Architecture Breakdown
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+                  {project.category} • Architecture
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close Architecture Modal"
-                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -43,10 +43,10 @@ export function ArchitectureModal({ project, onClose }) {
 
             <div className="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
               <div>
-                <h3 id="arch-modal-title" className="text-2xl font-extrabold text-white">
+                <h3 id="arch-modal-title" className="font-display text-2xl font-bold text-white">
                   {project.title}
                 </h3>
-                <p className="text-sm text-cyan-400 font-mono mt-1">{project.tagline}</p>
+                <p className="text-sm text-amber-400 font-mono mt-1">{project.tagline}</p>
               </div>
 
               <ProjectWireframe projectId={project.id} />
